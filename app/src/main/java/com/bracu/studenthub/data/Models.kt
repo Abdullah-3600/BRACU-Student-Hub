@@ -1,0 +1,43 @@
+package com.bracu.studenthub.data
+
+import kotlinx.serialization.Serializable
+
+@Serializable data class RegisterRequest(val name: String, val email: String, val password: String)
+@Serializable data class LoginRequest(val email: String, val password: String)
+@Serializable data class UserDto(val id: Int, val name: String = "", val email: String, val role: String)
+@Serializable data class AuthResponse(val token: String, val user: UserDto)
+
+@Serializable
+data class CourseDto(
+    val id: Int,
+    val code: String,
+    val name: String,
+    val credit: Double? = null,
+    val department: String? = null,
+)
+
+@Serializable
+data class ResourceDto(
+    val id: Int,
+    val courseId: Int,
+    val title: String,
+    val url: String,
+    val type: String,
+    val uploadedBy: String? = null,
+    val createdAt: String? = null,
+)
+
+@Serializable
+data class EventDto(
+    val id: Int,
+    val courseId: Int? = null,
+    val courseCode: String? = null,
+    val title: String,
+    val eventDate: String,
+    val eventType: String,
+    val personal: Boolean = false,
+)
+
+@Serializable data class CreateReminderRequest(val title: String, val eventDate: String, val courseId: Int? = null)
+@Serializable data class OkResponse(val ok: Boolean = true)
+@Serializable data class ErrorResponse(val error: String)

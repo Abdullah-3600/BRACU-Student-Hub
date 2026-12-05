@@ -1,7 +1,28 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.BRACUStudentHub" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">#9CC3FF</item>
+        <item name="colorOnPrimary">#002F60</item>
+        <item name="colorPrimaryContainer">#1F4A80</item>
+        <item name="colorOnPrimaryContainer">#D3E4FF</item>
+        <item name="colorSecondary">#B8C7E0</item>
+        <item name="colorOnSecondary">#233143</item>
+        <item name="colorSecondaryContainer">#3A4A60</item>
+        <item name="colorOnSecondaryContainer">#D6E3FF</item>
+        <item name="colorSurface">#111418</item>
+        <item name="colorOnSurface">#E2E2E9</item>
+        <item name="colorSurfaceVariant">#43474E</item>
+        <item name="colorOnSurfaceVariant">#C3C6CF</item>
+        <item name="colorSurfaceContainer">#1D2024</item>
+        <item name="colorSurfaceContainerHigh">#272A2F</item>
+        <item name="colorSurfaceContainerLow">#191C20</item>
+        <item name="colorOutline">#8D9199</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="android:colorBackground">#111418</item>
+        <item name="colorOnBackground">#E2E2E9</item>
+        <item name="android:statusBarColor">#111418</item>
+        <item name="android:navigationBarColor">#1D2024</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
+
+    <style name="Theme.BRACUStudentHub" parent="Base.Theme.BRACUStudentHub" />
 </resources>

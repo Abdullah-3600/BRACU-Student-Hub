@@ -11,9 +11,6 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -23,5 +20,9 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "BRACU Student Hub"
-include(":app")
- 
+
+// The Docker build sets SERVER_ONLY=true so the backend can be built without the Android SDK.
+if (System.getenv("SERVER_ONLY") != "true") {
+    include(":app")
+}
+include(":server")
