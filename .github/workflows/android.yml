@@ -14,6 +14,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      - name: Remove stale daemon JVM pin (it can select a Java version Gradle 8.9 cannot run on)
+        run: rm -f gradle/gradle-daemon-jvm.properties
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Build debug APK
@@ -37,6 +39,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      - name: Remove stale daemon JVM pin (it can select a Java version Gradle 8.9 cannot run on)
+        run: rm -f gradle/gradle-daemon-jvm.properties
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Compile backend
