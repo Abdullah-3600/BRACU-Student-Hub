@@ -2,6 +2,7 @@
 FROM gradle:8.9-jdk17 AS build
 WORKDIR /home/gradle/project
 COPY . .
+RUN rm -f gradle/gradle-daemon-jvm.properties
 ENV SERVER_ONLY=true
 RUN gradle :server:installDist --no-daemon -x test
 
