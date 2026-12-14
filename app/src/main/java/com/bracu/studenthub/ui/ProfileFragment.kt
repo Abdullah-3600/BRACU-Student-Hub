@@ -8,6 +8,7 @@ import com.bracu.studenthub.R
 import com.bracu.studenthub.StudentHubApp
 import com.bracu.studenthub.ThemePrefs
 import com.bracu.studenthub.databinding.FragmentProfileBinding
+import com.bracu.studenthub.feature.showChangePasswordDialog
 import com.bracu.studenthub.forceLogout
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
@@ -40,6 +41,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         }
 
         binding.myCoursesButton.setOnClickListener { findNavController().navigate(R.id.myCoursesFragment) }
+        binding.btnChangePassword.setOnClickListener {
+            showChangePasswordDialog(requireActivity() as androidx.appcompat.app.AppCompatActivity)
+        }
         binding.logoutButton.setOnClickListener { forceLogout() }
     }
 }

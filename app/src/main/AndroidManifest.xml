@@ -27,6 +27,33 @@
         <activity
             android:name=".MainActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.FacultyListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.FacultyDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.CalendarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminReviewsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminUsersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminFacultyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminCoursesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminResourcesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

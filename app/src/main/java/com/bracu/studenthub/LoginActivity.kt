@@ -26,7 +26,13 @@ class LoginActivity : AppCompatActivity() {
         binding.createAccountButton.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
-        binding.forgotButton.setOnClickListener { toast("Password reset is coming soon.") }
+        binding.forgotButton.setOnClickListener {
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Forgot password?")
+                .setMessage("Ask a BRACU Student Hub admin to reset it. They will give you a temporary password; sign in and change it from Profile.")
+                .setPositiveButton("OK", null)
+                .show()
+        }
 
         collectIn(vm.state) { state ->
             val loading = state is AuthState.Loading

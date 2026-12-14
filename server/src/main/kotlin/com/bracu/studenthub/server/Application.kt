@@ -70,6 +70,7 @@ fun Application.module() {
                 resourceRoutes()
                 eventRoutes()
                 adminRoutes()
+                featureRoutes()
             }
         }
     }

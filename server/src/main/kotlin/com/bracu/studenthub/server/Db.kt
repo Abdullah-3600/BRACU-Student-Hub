@@ -29,6 +29,7 @@ object AppDb {
             SCHEMA.forEach { exec(it.trimIndent()) }
         }
         Seed.run()
+        runFeatureSetup()
     }
 
     private class Conn(val url: String, val user: String?, val password: String?)
