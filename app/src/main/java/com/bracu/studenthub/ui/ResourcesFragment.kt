@@ -21,7 +21,7 @@ class ResourcesFragment : Fragment(R.layout.fragment_resources) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentResourcesBinding.bind(view)
-        val adapter = ResourceAdapter()
+        val adapter = ResourceAdapter { vm.retry() }
         binding.recycler.layoutManager = LinearLayoutManager(requireContext())
         binding.recycler.adapter = adapter
 

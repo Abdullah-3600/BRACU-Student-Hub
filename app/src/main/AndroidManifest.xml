@@ -54,6 +54,24 @@
         <activity
             android:name=".feature.AdminResourcesActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.ExamsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminExamActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.CgpaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.RequestsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminRequestsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminReportsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

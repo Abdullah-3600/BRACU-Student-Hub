@@ -25,6 +25,9 @@ data class ResourceDto(
     val type: String,
     val uploadedBy: String? = null,
     val createdAt: String? = null,
+    val avgRating: Double? = null,
+    val ratingCount: Int = 0,
+    val myRating: Int? = null,
 )
 
 @Serializable

@@ -8,6 +8,7 @@ import com.bracu.studenthub.R
 import com.bracu.studenthub.data.ResourceDto
 import com.bracu.studenthub.databinding.ItemHeaderBinding
 import com.bracu.studenthub.databinding.ItemResourceBinding
+import com.bracu.studenthub.feature.showResourceOptions
 import com.bracu.studenthub.openLink
 
 private sealed interface Row {
@@ -16,7 +17,7 @@ private sealed interface Row {
 }
 
 /** Shows resources grouped as Lecture Slides / Lab Materials / Past Questions / Other. */
-class ResourceAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class ResourceAdapter(private val onChanged: () -> Unit = {}) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private var rows: List<Row> = emptyList()
 
@@ -60,18 +61,24 @@ class ResourceAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val row = rows[position]) {
             is Row.Header -> (holder as HeaderHolder).binding.headerText.text = row.title
-            is Row.Item -> (holder as ItemHolder).bind(row.resource)
+            is Row.Item -> (holder as ItemHolder).bind(row.resource, onChanged)
         }
     }
 
     private class HeaderHolder(val binding: ItemHeaderBinding) : RecyclerView.ViewHolder(binding.root)
 
     private class ItemHolder(val binding: ItemResourceBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(resource: ResourceDto) {
+        fun bind(resource: ResourceDto, onChanged: () -> Unit) {
             binding.titleText.text = resource.title
-            binding.hostText.text = hostOf(resource.url)
+            val rating = resource.avgRating
+            val ratingText = if (rating == null) "not rated yet" else "★ ${"%.1f".format(rating)} (${resource.ratingCount})"
+            binding.hostText.text = "${hostOf(resource.url)} • $ratingText • hold to rate or report"
             binding.iconView.setImageResource(iconFor(resource.url))
             binding.root.setOnClickListener { it.context.openLink(resource.url) }
+            binding.root.setOnLongClickListener {
+                showResourceOptions(it.context, resource.id, resource.title, resource.myRating, onChanged)
+                true
+            }
         }
     }
 

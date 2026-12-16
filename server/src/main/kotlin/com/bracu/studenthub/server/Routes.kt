@@ -176,8 +176,9 @@ fun Route.courseRoutes() {
 fun Route.resourceRoutes() {
     get("/resources") {
         val cid = call.request.queryParameters["courseId"]?.toIntOrNull() ?: throw bad("courseId is required")
+        val me = call.userId()
         val list = AppDb.query {
-            Resources.join(Users, JoinType.INNER, Resources.uploadedBy, Users.id)
+            val base = Resources.join(Users, JoinType.INNER, Resources.uploadedBy, Users.id)
                 .selectAll()
                 .where { Resources.courseId eq cid }
                 .map {
@@ -191,6 +192,15 @@ fun Route.resourceRoutes() {
                         createdAt = it[Resources.createdAt]?.let { t -> ISO.format(t) },
                     )
                 }
+            val ratings = ResourceRatings.selectAll().toList().groupBy { it[ResourceRatings.resourceId] }
+            base.map { r ->
+                val rs = ratings[r.id].orEmpty()
+                r.copy(
+                    avgRating = if (rs.isEmpty()) null else Math.round(rs.map { x -> x[ResourceRatings.rating] }.average() * 10) / 10.0,
+                    ratingCount = rs.size,
+                    myRating = rs.firstOrNull { x -> x[ResourceRatings.userId] == me }?.get(ResourceRatings.rating),
+                )
+            }
         }
         call.respond(list.sortedWith(compareBy({ it.type }, { it.title.lowercase() })))
     }

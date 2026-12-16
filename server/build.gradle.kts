@@ -43,4 +43,8 @@ dependencies {
     implementation(libs.logback.classic)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
+    // exam schedule upload (PDF + Excel)
+    implementation("org.apache.poi:poi-ooxml:5.2.5")
+    implementation("org.apache.pdfbox:pdfbox:2.0.31")
+    implementation("org.apache.logging.log4j:log4j-to-slf4j:2.20.0")
 }

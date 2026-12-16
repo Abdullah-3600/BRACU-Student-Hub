@@ -71,6 +71,8 @@ fun Application.module() {
                 eventRoutes()
                 adminRoutes()
                 featureRoutes()
+                examRoutes()
+                feedbackRoutes()
             }
         }
     }

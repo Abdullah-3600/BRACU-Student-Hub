@@ -70,6 +70,24 @@ object Net {
             }
         }
 
+    /** POST raw file bytes (used for the exam schedule upload). */
+    suspend fun callBytes(app: StudentHubApp, path: String, bytes: ByteArray): RawResponse =
+        withContext(Dispatchers.IO) {
+            try {
+                val url = BuildConfig.BASE_URL.trimEnd('/') + "/api" + path
+                val builder = Request.Builder().url(url)
+                app.tokenStore.token?.let { builder.header("Authorization", "Bearer $it") }
+                builder.post(bytes.toRequestBody("application/octet-stream".toMediaType()))
+                client.newCall(builder.build()).execute().use { r ->
+                    RawResponse(r.code, r.body?.string().orEmpty(), null)
+                }
+            } catch (e: SocketTimeoutException) {
+                RawResponse(0, "", "The server is taking too long to respond. Please try again.")
+            } catch (e: IOException) {
+                RawResponse(0, "", "Can't reach the server. Check your internet connection and try again.")
+            }
+        }
+
     fun errorText(raw: RawResponse): String = try {
         val obj = json.parseToJsonElement(raw.text).jsonObject
         (obj["error"] ?: obj["message"])?.jsonPrimitive?.contentOrNull ?: "Request failed (${raw.code})"
@@ -84,7 +102,13 @@ suspend inline fun <reified T> Net.fetch(
     path: String,
     body: String? = null,
 ): FOutcome<T> {
-    val raw = call(app, method, path, body)
+    return decodeResponse(call(app, method, path, body))
+}
+
+suspend inline fun <reified T> Net.upload(app: StudentHubApp, path: String, bytes: ByteArray): FOutcome<T> =
+    decodeResponse(callBytes(app, path, bytes))
+
+inline fun <reified T> Net.decodeResponse(raw: RawResponse): FOutcome<T> {
     val networkError = raw.error
     return when {
         networkError != null -> FOutcome.Fail(networkError)
@@ -207,4 +231,97 @@ data class CalEvent(
     val eventDate: String = "",
     val personal: Boolean = false,
     val courseCode: String? = null,
+)
+
+@Serializable
+data class ExamSlot(
+    val id: Int,
+    val courseId: Int,
+    val courseCode: String,
+    val courseName: String = "",
+    val kind: String = "mid",
+    val section: String = "",
+    val date: String,
+    val startMin: Int,
+    val endMin: Int,
+    val room: String = "TBA",
+)
+
+@Serializable
+data class ExamPreview(
+    val applied: Boolean = false,
+    val kind: String = "mid",
+    val exams: Int = 0,
+    val courses: Int = 0,
+    val newCourseCount: Int = 0,
+    val newCourses: List<String> = emptyList(),
+    val skipped: Int = 0,
+    val firstDate: String? = null,
+    val lastDate: String? = null,
+    val sample: List<String> = emptyList(),
+    val note: String? = null,
+)
+
+@Serializable
+data class ExamSummary(
+    val kind: String,
+    val exams: Int = 0,
+    val courses: Int = 0,
+    val firstDate: String? = null,
+    val lastDate: String? = null,
+)
+
+@Serializable
+data class EnrolledCourse(
+    val id: Int,
+    val code: String,
+    val name: String = "",
+    val credit: Double? = null,
+)
+
+@Serializable
+data class RatingInput(val rating: Int)
+
+@Serializable
+data class ReportInput(val reason: String = "")
+
+@Serializable
+data class RequestInput(val courseId: Int, val description: String)
+
+@Serializable
+data class RequestStatusInput(val status: String)
+
+@Serializable
+data class ResolveInput(val action: String)
+
+@Serializable
+data class MaterialRequest(
+    val id: Int,
+    val courseId: Int = 0,
+    val courseCode: String = "",
+    val description: String = "",
+    val status: String = "open",
+    val votes: Int = 0,
+    val iVoted: Boolean = false,
+    val mine: Boolean = false,
+)
+
+@Serializable
+data class AdminRequest(
+    val id: Int,
+    val courseCode: String = "",
+    val description: String = "",
+    val requester: String = "",
+    val votes: Int = 0,
+    val status: String = "open",
+)
+
+@Serializable
+data class ReportGroup(
+    val resourceId: Int,
+    val title: String = "",
+    val url: String = "",
+    val courseCode: String = "",
+    val reports: Int = 0,
+    val reasons: List<String> = emptyList(),
 )
