@@ -78,6 +78,9 @@
         <activity
             android:name=".feature.AdminSemestersActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.StudyGroupsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

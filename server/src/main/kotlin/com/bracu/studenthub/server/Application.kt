@@ -73,6 +73,7 @@ fun Application.module() {
                 featureRoutes()
                 examRoutes()
                 semesterRoutes()
+                studyGroupRoutes()
                 feedbackRoutes()
             }
         }

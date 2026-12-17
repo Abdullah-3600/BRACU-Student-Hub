@@ -338,3 +338,32 @@ data class HistoryCourse(val id: Int, val code: String, val name: String = "", v
 
 @Serializable
 data class SemesterHistory(val name: String, val active: Boolean = false, val courses: List<HistoryCourse> = emptyList())
+
+@Serializable
+data class StudyGroupInput(
+    val courseId: Int,
+    val title: String,
+    val date: String,
+    val startMin: Int,
+    val place: String,
+    val maxMembers: Int = 6,
+    val contact: String,
+)
+
+@Serializable
+data class StudyGroup(
+    val id: Int,
+    val courseId: Int = 0,
+    val courseCode: String = "",
+    val title: String = "",
+    val date: String = "",
+    val startMin: Int = 0,
+    val place: String = "",
+    val members: Int = 0,
+    val maxMembers: Int = 6,
+    val joined: Boolean = false,
+    val mine: Boolean = false,
+    val creator: String = "",
+    val contact: String? = null,
+    val memberNames: List<String> = emptyList(),
+)

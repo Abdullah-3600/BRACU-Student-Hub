@@ -20,6 +20,7 @@ import com.bracu.studenthub.feature.FacultyListActivity
 import com.bracu.studenthub.feature.Net
 import com.bracu.studenthub.feature.RequestsActivity
 import com.bracu.studenthub.feature.SemestersActivity
+import com.bracu.studenthub.feature.StudyGroupsActivity
 import com.bracu.studenthub.feature.fetch
 import kotlinx.coroutines.launch
 
@@ -40,6 +41,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
         binding.cardCalendar.setOnClickListener {
             startActivity(Intent(requireContext(), CalendarActivity::class.java))
+        }
+        binding.cardStudyGroups.setOnClickListener {
+            startActivity(Intent(requireContext(), StudyGroupsActivity::class.java))
         }
         binding.cardSemesters.setOnClickListener {
             startActivity(Intent(requireContext(), SemestersActivity::class.java))
