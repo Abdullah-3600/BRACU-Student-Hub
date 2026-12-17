@@ -63,6 +63,7 @@ data class ExamPreview(
 
 @Serializable
 data class ExamSummary(
+    val semester: String = "",
     val kind: String,
     val exams: Int,
     val courses: Int,
@@ -80,12 +81,12 @@ fun Route.examRoutes() {
         val uid = call.userId()
         val exams = AppDb.query {
             val enrolled = Enrollments.selectAll()
-                .where { (Enrollments.userId eq uid) and (Enrollments.semester eq Config.semester) }
+                .where { (Enrollments.userId eq uid) and (Enrollments.semester eq Semesters.active()) }
                 .map { it[Enrollments.courseId] }
                 .toSet()
             val courses = Courses.selectAll().associate { it[Courses.id] to (it[Courses.code] to it[Courses.name]) }
             ExamSlots.selectAll()
-                .where { ExamSlots.semester eq Config.semester }
+                .where { ExamSlots.semester eq Semesters.active() }
                 .orderBy(ExamSlots.examDate to SortOrder.ASC, ExamSlots.startMin to SortOrder.ASC)
                 .filter { it[ExamSlots.courseId] in enrolled }
                 .map {
@@ -110,11 +111,11 @@ fun Route.examRoutes() {
     get("/admin/exams/summary") {
         call.requireAdmin()
         val summary = AppDb.query {
-            val rows = ExamSlots.selectAll().where { ExamSlots.semester eq Config.semester }.toList()
+            val rows = ExamSlots.selectAll().where { ExamSlots.semester eq Semesters.active() }.toList()
             listOf("mid", "final").map { kind ->
                 val k = rows.filter { it[ExamSlots.kind] == kind }
                 val dates = k.map { it[ExamSlots.examDate] }
-                ExamSummary(kind, k.size, k.map { it[ExamSlots.courseId] }.distinct().size, dates.minOrNull(), dates.maxOrNull())
+                ExamSummary(Semesters.active(), kind, k.size, k.map { it[ExamSlots.courseId] }.distinct().size, dates.minOrNull(), dates.maxOrNull())
             }
         }
         call.respond(summary)
@@ -155,11 +156,11 @@ fun Route.examRoutes() {
                     }
                     Courses.selectAll().forEach { existing[it[Courses.code].trim().uppercase()] = it[Courses.id] }
                 }
-                ExamSlots.deleteWhere { (ExamSlots.semester eq Config.semester) and (ExamSlots.kind eq kind) }
+                ExamSlots.deleteWhere { (ExamSlots.semester eq Semesters.active()) and (ExamSlots.kind eq kind) }
                 exams.chunked(400).forEach { chunk ->
                     ExamSlots.batchInsert(chunk, shouldReturnGeneratedValues = false) { e ->
                         this[ExamSlots.courseId] = existing.getValue(e.code)
-                        this[ExamSlots.semester] = Config.semester
+                        this[ExamSlots.semester] = Semesters.active()
                         this[ExamSlots.kind] = kind
                         this[ExamSlots.section] = e.section.take(40)
                         this[ExamSlots.examDate] = e.date

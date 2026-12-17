@@ -264,6 +264,7 @@ data class ExamPreview(
 
 @Serializable
 data class ExamSummary(
+    val semester: String = "",
     val kind: String,
     val exams: Int = 0,
     val courses: Int = 0,
@@ -325,3 +326,15 @@ data class ReportGroup(
     val reports: Int = 0,
     val reasons: List<String> = emptyList(),
 )
+
+@Serializable
+data class SemesterDto(val id: Int, val name: String, val active: Boolean = false)
+
+@Serializable
+data class SemesterInput(val name: String, val activate: Boolean = false)
+
+@Serializable
+data class HistoryCourse(val id: Int, val code: String, val name: String = "", val credit: Double? = null)
+
+@Serializable
+data class SemesterHistory(val name: String, val active: Boolean = false, val courses: List<HistoryCourse> = emptyList())

@@ -72,6 +72,12 @@
         <activity
             android:name=".feature.AdminReportsActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.SemestersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminSemestersActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

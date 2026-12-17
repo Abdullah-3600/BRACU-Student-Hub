@@ -24,6 +24,7 @@ class AdminActivity : ListScreenActivity() {
                 RowItem("Exam Schedule Upload", "Upload the exam schedule PDF or Excel", onClick = { go(AdminExamActivity::class.java) }),
                 RowItem("Material Requests", "What students are asking for", onClick = { go(AdminRequestsActivity::class.java) }),
                 RowItem("Reported Links", "Broken or wrong resource links", onClick = { go(AdminReportsActivity::class.java) }),
+                RowItem("Manage Semesters", "Add semesters and switch the current one", onClick = { go(AdminSemestersActivity::class.java) }),
                 RowItem("Manage Faculty", "Add or remove faculty members", onClick = { go(AdminFacultyActivity::class.java) }),
             ),
         )

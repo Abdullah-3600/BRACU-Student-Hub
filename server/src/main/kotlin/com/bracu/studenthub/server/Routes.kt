@@ -129,7 +129,7 @@ fun Route.courseRoutes() {
         val list = AppDb.query {
             Enrollments.join(Courses, JoinType.INNER, Enrollments.courseId, Courses.id)
                 .selectAll()
-                .where { (Enrollments.userId eq uid) and (Enrollments.semester eq Config.semester) }
+                .where { (Enrollments.userId eq uid) and (Enrollments.semester eq Semesters.active()) }
                 .orderBy(Courses.code)
                 .map { it.toCourse() }
         }
@@ -144,13 +144,13 @@ fun Route.courseRoutes() {
                 throw ApiException(HttpStatusCode.NotFound, "Course not found")
             }
             val already = Enrollments.selectAll().where {
-                (Enrollments.userId eq uid) and (Enrollments.courseId eq cid) and (Enrollments.semester eq Config.semester)
+                (Enrollments.userId eq uid) and (Enrollments.courseId eq cid) and (Enrollments.semester eq Semesters.active())
             }.any()
             if (!already) {
                 Enrollments.insert {
                     it[Enrollments.userId] = uid
                     it[Enrollments.courseId] = cid
-                    it[Enrollments.semester] = Config.semester
+                    it[Enrollments.semester] = Semesters.active()
                 }
             }
             Unit
@@ -163,7 +163,7 @@ fun Route.courseRoutes() {
         val cid = call.intParam("courseId")
         AppDb.query {
             Enrollments.deleteWhere {
-                (Enrollments.userId eq uid) and (Enrollments.courseId eq cid) and (Enrollments.semester eq Config.semester)
+                (Enrollments.userId eq uid) and (Enrollments.courseId eq cid) and (Enrollments.semester eq Semesters.active())
             }
             Unit
         }
@@ -214,7 +214,7 @@ fun Route.eventRoutes() {
         val now = OffsetDateTime.now()
         val list = AppDb.query {
             val enrolled: Set<Int> = Enrollments.selectAll()
-                .where { (Enrollments.userId eq uid) and (Enrollments.semester eq Config.semester) }
+                .where { (Enrollments.userId eq uid) and (Enrollments.semester eq Semesters.active()) }
                 .map { it[Enrollments.courseId] }
                 .toSet()
 

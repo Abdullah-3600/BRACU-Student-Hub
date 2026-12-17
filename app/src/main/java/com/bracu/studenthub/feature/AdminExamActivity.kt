@@ -31,7 +31,7 @@ class AdminExamActivity : ListScreenActivity() {
             is FOutcome.Fail -> r
             is FOutcome.Ok -> {
                 val rows = mutableListOf<RowItem>()
-                rows += RowItem("PUBLISHED SCHEDULES", header = true)
+                rows += RowItem("PUBLISHED SCHEDULES" + (r.value.firstOrNull()?.semester?.takeIf { it.isNotBlank() }?.let { " • ${it.uppercase()}" } ?: ""), header = true)
                 r.value.forEach { s ->
                     rows += RowItem(
                         title = ExamLogic.kindLabel(s.kind),
