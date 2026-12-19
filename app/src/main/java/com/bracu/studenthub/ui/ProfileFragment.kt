@@ -1,5 +1,6 @@
 package com.bracu.studenthub.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
@@ -8,6 +9,9 @@ import com.bracu.studenthub.R
 import com.bracu.studenthub.StudentHubApp
 import com.bracu.studenthub.ThemePrefs
 import com.bracu.studenthub.databinding.FragmentProfileBinding
+import com.bracu.studenthub.feature.AdminActivity
+import com.bracu.studenthub.feature.CardsActivity
+import com.bracu.studenthub.feature.ReminderScheduler
 import com.bracu.studenthub.feature.showChangePasswordDialog
 import com.bracu.studenthub.forceLogout
 
@@ -41,6 +45,23 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         }
 
         binding.myCoursesButton.setOnClickListener { findNavController().navigate(R.id.myCoursesFragment) }
+        binding.btnCards.setOnClickListener { startActivity(Intent(requireContext(), CardsActivity::class.java)) }
+
+        fun refreshReminderButton() {
+            val on = ReminderScheduler.isEnabled(requireContext())
+            binding.btnReminders.text = if (on) "Reminders: ON (tap to turn off)" else "Reminders: OFF (tap to turn on)"
+        }
+        refreshReminderButton()
+        binding.btnReminders.setOnClickListener {
+            val turnOn = !ReminderScheduler.isEnabled(requireContext())
+            ReminderScheduler.setEnabled(requireContext(), turnOn)
+            refreshReminderButton()
+        }
+
+        val isAdmin = tokens.role == "admin"
+        binding.btnAdminDashboard.visibility = if (isAdmin) View.VISIBLE else View.GONE
+        binding.btnAdminDashboard.setOnClickListener { startActivity(Intent(requireContext(), AdminActivity::class.java)) }
+
         binding.btnChangePassword.setOnClickListener {
             showChangePasswordDialog(requireActivity() as androidx.appcompat.app.AppCompatActivity)
         }

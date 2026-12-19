@@ -96,6 +96,30 @@
             android:text="Change password" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCards"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="My Cards" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReminders"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Reminders" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdminDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Admin Dashboard"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/logoutButton"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"

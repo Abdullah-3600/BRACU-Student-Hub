@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/homeFragment"
-        android:icon="@drawable/ic_home"
-        android:title="Home" />
-    <item
-        android:id="@+id/resourcesFragment"
-        android:icon="@drawable/ic_folder"
-        android:title="Resources" />
+        android:id="@+id/coursesFragment"
+        android:icon="@drawable/ic_school"
+        android:title="Courses" />
     <item
         android:id="@+id/deadlinesFragment"
         android:icon="@drawable/ic_schedule"
         android:title="Deadlines" />
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+    <item
+        android:id="@+id/facultyFragment"
+        android:icon="@drawable/ic_star"
+        android:title="Faculty" />
     <item
         android:id="@+id/profileFragment"
         android:icon="@drawable/ic_person"

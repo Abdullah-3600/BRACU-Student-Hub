@@ -9,9 +9,13 @@
         android:name="com.bracu.studenthub.ui.HomeFragment"
         android:label="Home" />
     <fragment
-        android:id="@+id/resourcesFragment"
-        android:name="com.bracu.studenthub.ui.ResourcesFragment"
-        android:label="Resources" />
+        android:id="@+id/coursesFragment"
+        android:name="com.bracu.studenthub.feature.CoursesFragment"
+        android:label="Courses" />
+    <fragment
+        android:id="@+id/facultyFragment"
+        android:name="com.bracu.studenthub.feature.FacultyTabFragment"
+        android:label="Faculty" />
     <fragment
         android:id="@+id/deadlinesFragment"
         android:name="com.bracu.studenthub.ui.DeadlinesFragment"

@@ -1,13 +1,23 @@
 package com.bracu.studenthub
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.bracu.studenthub.databinding.ActivityMainBinding
+import com.bracu.studenthub.feature.ReminderScheduler
+import com.bracu.studenthub.feature.ReminderStore
 
 class MainActivity : AppCompatActivity() {
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* reminders simply stay silent if denied */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,9 +30,18 @@ class MainActivity : AppCompatActivity() {
 
         val navHost = supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
         binding.bottomNav.setupWithNavController(navHost.navController)
+
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        ReminderScheduler.ensureScheduled(this)
     }
 
     fun forceLogout() {
+        ReminderScheduler.cancel(this)
+        ReminderStore.clear(this)
         studentHubApp.repo.logout()
         goToLogin()
     }

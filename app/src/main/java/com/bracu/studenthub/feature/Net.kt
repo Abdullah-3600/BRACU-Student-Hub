@@ -138,6 +138,7 @@ data class FacultyCard(
     val avgRating: Double? = null,
     val reviewCount: Int = 0,
     val myStatus: String? = null,
+    val abbreviation: String? = null,
 )
 
 @Serializable
@@ -366,4 +367,44 @@ data class StudyGroup(
     val creator: String = "",
     val contact: String? = null,
     val memberNames: List<String> = emptyList(),
+)
+
+@Serializable
+data class ClassSlot(
+    val id: Int,
+    val courseId: Int,
+    val courseCode: String,
+    val courseName: String = "",
+    val section: String = "",
+    val day: Int,
+    val startMin: Int,
+    val endMin: Int,
+    val room: String = "TBA",
+    val facultyId: Int? = null,
+    val facultyName: String = "",
+    val facultyAbbr: String = "",
+)
+
+@Serializable
+data class RoutinePreview(
+    val applied: Boolean = false,
+    val classes: Int = 0,
+    val courses: Int = 0,
+    val faculty: Int = 0,
+    val rooms: Int = 0,
+    val newCourses: Int = 0,
+    val newFaculty: Int = 0,
+    val newRooms: Int = 0,
+    val skipped: Int = 0,
+    val sample: List<String> = emptyList(),
+    val note: String? = null,
+)
+
+@Serializable
+data class RoutineSummary(
+    val semester: String = "",
+    val classes: Int = 0,
+    val courses: Int = 0,
+    val faculty: Int = 0,
+    val rooms: Int = 0,
 )

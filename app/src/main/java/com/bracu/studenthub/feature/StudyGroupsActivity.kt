@@ -1,5 +1,7 @@
 package com.bracu.studenthub.feature
 
+import android.content.Context
+import android.content.Intent
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -13,6 +15,9 @@ class StudyGroupsActivity : ListScreenActivity() {
     override val searchHint: String? = "Search by course or topic"
     override val emptyText = "No study groups yet for your courses. Start one!"
 
+    private val filterCourse: Int get() = intent.getIntExtra(EXTRA_COURSE, -1)
+    private var autoStarted = false
+
     override suspend fun loadRows(): FOutcome<List<RowItem>> {
         addLabel = if (isAdmin) null else "Start a study group"
         return when (val r = Net.fetch<List<StudyGroup>>(app, "GET", "/study-groups")) {
@@ -21,7 +26,8 @@ class StudyGroupsActivity : ListScreenActivity() {
                 val rows = mutableListOf<RowItem>()
                 val today = LocalDate.now()
                 var last = ""
-                r.value.forEach { g ->
+                val shown = if (filterCourse >= 0) r.value.filter { it.courseId == filterCourse } else r.value
+                shown.forEach { g ->
                     if (g.date != last) {
                         last = g.date
                         val label = ExamLogic.dateLabel(g.date).uppercase()
@@ -44,9 +50,17 @@ class StudyGroupsActivity : ListScreenActivity() {
                         onClick = { act(g) },
                     )
                 }
+                if (!autoStarted && intent.getBooleanExtra(EXTRA_START, false) && !isAdmin) {
+                    autoStarted = true
+                    binding_post { onAddClicked() }
+                }
                 FOutcome.Ok(rows)
             }
         }
+    }
+
+    private fun binding_post(action: () -> Unit) {
+        window.decorView.post(action)
     }
 
     private fun act(g: StudyGroup) {
@@ -98,6 +112,7 @@ class StudyGroupsActivity : ListScreenActivity() {
                 return@request
             }
             val courseLabels = courses.associate { "${it.code} - ${it.name}" to it.id }
+            val defaultCourse = courses.firstOrNull { it.id == filterCourse }?.let { "${it.code} - ${it.name}" } ?: courseLabels.keys.first()
             val dayFormat = DateTimeFormatter.ofPattern("EEE d MMM", Locale.ENGLISH)
             val dateLabels = (0..20).associate { LocalDate.now().plusDays(it.toLong()).format(dayFormat) to LocalDate.now().plusDays(it.toLong()).toString() }
             val timeLabels = (8 * 2..21 * 2).associate { ExamLogic.time((it / 2) * 60 + (it % 2) * 30) to (it / 2) * 60 + (it % 2) * 30 }
@@ -105,7 +120,7 @@ class StudyGroupsActivity : ListScreenActivity() {
             showForm(
                 title = "Start a study group",
                 fields = listOf(
-                    FormField("course", "Course", courseLabels.keys.first(), choices = courseLabels.keys.toList()),
+                    FormField("course", "Course", defaultCourse, choices = courseLabels.keys.toList()),
                     FormField("title", "What is it for? (e.g. CSE 220 midterm revision)", multiline = true),
                     FormField("date", "Day", dateLabels.keys.first(), choices = dateLabels.keys.toList()),
                     FormField("time", "Time", timeLabels.keys.first { it.startsWith("4:00 PM") }, choices = timeLabels.keys.toList()),
@@ -138,5 +153,18 @@ class StudyGroupsActivity : ListScreenActivity() {
                 )
             }
         })
+    }
+
+    companion object {
+        private const val EXTRA_COURSE = "course_id"
+        private const val EXTRA_START = "start_form"
+
+        fun open(context: Context, courseId: Int, startForm: Boolean) {
+            context.startActivity(
+                Intent(context, StudyGroupsActivity::class.java)
+                    .putExtra(EXTRA_COURSE, courseId)
+                    .putExtra(EXTRA_START, startForm),
+            )
+        }
     }
 }

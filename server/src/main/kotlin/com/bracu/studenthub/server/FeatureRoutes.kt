@@ -72,6 +72,7 @@ private fun cardOf(f: ResultRow, approved: List<ResultRow>, mineStatus: String?)
         avgRating = avg,
         reviewCount = ratings.size,
         myStatus = mineStatus,
+        abbreviation = f[FacultyTable.abbreviation],
     )
 }
 

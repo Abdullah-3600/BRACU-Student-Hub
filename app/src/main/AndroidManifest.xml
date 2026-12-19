@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".StudentHubApp"
@@ -80,6 +81,18 @@
             android:exported="false" />
         <activity
             android:name=".feature.StudyGroupsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.RoutineActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.AdminRoutineActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.CardsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.CardViewActivity"
             android:exported="false" />
     </application>
 

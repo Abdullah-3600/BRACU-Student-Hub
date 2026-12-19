@@ -21,6 +21,7 @@ class AdminActivity : ListScreenActivity() {
                 RowItem("Manage Users", "Roles, password resets, remove accounts", onClick = { go(AdminUsersActivity::class.java) }),
                 RowItem("Manage Courses", "Add, edit or delete courses", onClick = { go(AdminCoursesActivity::class.java) }),
                 RowItem("Publish Resources", "Add, edit or delete resource links", onClick = { go(AdminResourcesActivity::class.java) }),
+                RowItem("Class Routine Upload", "Upload the class routine Excel sheet", onClick = { go(AdminRoutineActivity::class.java) }),
                 RowItem("Exam Schedule Upload", "Upload the exam schedule PDF or Excel", onClick = { go(AdminExamActivity::class.java) }),
                 RowItem("Material Requests", "What students are asking for", onClick = { go(AdminRequestsActivity::class.java) }),
                 RowItem("Reported Links", "Broken or wrong resource links", onClick = { go(AdminReportsActivity::class.java) }),

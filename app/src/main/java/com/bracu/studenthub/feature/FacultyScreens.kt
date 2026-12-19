@@ -14,6 +14,7 @@ internal fun statusLabel(status: String): String = when (status) {
 internal fun facultySubtitle(f: FacultyCard): String {
     val parts = mutableListOf<String>()
     val dept = f.department
+    if (!f.abbreviation.isNullOrBlank()) parts.add(f.abbreviation)
     if (!dept.isNullOrBlank()) parts.add(dept)
     val avg = f.avgRating
     parts.add(if (avg == null) "No reviews yet" else "★ ${"%.1f".format(avg)} (${f.reviewCount} reviews)")

@@ -11,6 +11,7 @@ object FacultyTable : Table("faculty") {
     val id = integer("faculty_id").autoIncrement()
     val name = varchar("name", 255)
     val department = varchar("department", 255).nullable()
+    val abbreviation = varchar("abbreviation", 20).nullable()
     override val primaryKey = PrimaryKey(id)
 }
 
@@ -39,6 +40,7 @@ data class FacultyCard(
     val avgRating: Double? = null,
     val reviewCount: Int = 0,
     val myStatus: String? = null,
+    val abbreviation: String? = null,
 )
 
 @Serializable

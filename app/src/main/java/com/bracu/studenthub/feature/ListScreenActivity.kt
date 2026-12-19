@@ -28,12 +28,13 @@ class RowItem(
     val header: Boolean = false,
     val searchText: String = "$title $subtitle",
     val onClick: (() -> Unit)? = null,
+    val onLongClick: (() -> Unit)? = null,
 )
 
 private class RowHolder(val b: ItemListRowBinding) : RecyclerView.ViewHolder(b.root)
 private class HeaderHolder(val b: ItemListHeaderBinding) : RecyclerView.ViewHolder(b.root)
 
-private class RowAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+internal class RowAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     var items: List<RowItem> = emptyList()
         set(value) {
             field = value
@@ -64,6 +65,13 @@ private class RowAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                 val click = item.onClick
                 holder.b.root.isClickable = click != null
                 holder.b.root.setOnClickListener(if (click == null) null else View.OnClickListener { click() })
+                val longClick = item.onLongClick
+                holder.b.root.setOnLongClickListener(
+                    if (longClick == null) null else View.OnLongClickListener {
+                        longClick()
+                        true
+                    },
+                )
             }
         }
     }
