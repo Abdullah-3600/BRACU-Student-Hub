@@ -94,6 +94,9 @@
         <activity
             android:name=".feature.CardViewActivity"
             android:exported="false" />
+        <activity
+            android:name=".feature.NoticesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -21,6 +21,9 @@ import com.bracu.studenthub.feature.ExamSlot
 import com.bracu.studenthub.feature.ExamsActivity
 import com.bracu.studenthub.feature.FOutcome
 import com.bracu.studenthub.feature.Net
+import com.bracu.studenthub.feature.Notice
+import com.bracu.studenthub.feature.NoticePrefs
+import com.bracu.studenthub.feature.NoticesActivity
 import com.bracu.studenthub.feature.RequestsActivity
 import com.bracu.studenthub.feature.RoutineActivity
 import com.bracu.studenthub.feature.RoutineLogic
@@ -44,6 +47,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.greeting.text = "Hello, ${app.tokenStore.name.ifBlank { "student" }}"
 
         val nav = findNavController()
+        binding.seeAllNotices.setOnClickListener { open(NoticesActivity::class.java) }
         binding.seeAllDeadlines.setOnClickListener { nav.navigate(R.id.deadlinesFragment) }
         binding.seeRoutine.setOnClickListener { open(RoutineActivity::class.java) }
         binding.cardExams.setOnClickListener { open(ExamsActivity::class.java) }
@@ -55,6 +59,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     override fun onResume() {
         super.onResume()
+        loadNotices()
         loadDeadlines()
         loadRoutine()
         loadExamSummary()
@@ -74,6 +79,32 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         row.rowSubtitle.visibility = if (subtitle.isBlank()) View.GONE else View.VISIBLE
         if (onClick != null) row.root.setOnClickListener { onClick() } else row.root.isClickable = false
         box.addView(row.root)
+    }
+
+    private fun loadNotices() {
+        val app = requireActivity().application as StudentHubApp
+        viewLifecycleOwner.lifecycleScope.launch {
+            val r = Net.fetch<List<Notice>>(app, "GET", "/notices")
+            val binding = _binding ?: return@launch
+            binding.noticesBox.removeAllViews()
+            if (r !is FOutcome.Ok) {
+                addRow(binding.noticesBox, "Could not load notices", "", null)
+                return@launch
+            }
+            val unseen = r.value.count { it.id > NoticePrefs.lastSeen(requireContext()) }
+            binding.noticesTitle.text = if (unseen > 0) "Notices ($unseen new)" else "Notices"
+            val toNotices = { open(NoticesActivity::class.java) }
+            if (r.value.isEmpty()) addRow(binding.noticesBox, "No notices right now", "", toNotices)
+            r.value.take(3).forEach { n ->
+                val tag = n.courseCode?.let { "$it • " } ?: ""
+                addRow(
+                    binding.noticesBox,
+                    (if (n.pinned) "Pinned: " else "") + n.title,
+                    tag + n.body.take(90) + if (n.body.length > 90) "..." else "",
+                    toNotices,
+                )
+            }
+        }
     }
 
     private fun loadDeadlines() {

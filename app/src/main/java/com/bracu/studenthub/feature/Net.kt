@@ -408,3 +408,26 @@ data class RoutineSummary(
     val faculty: Int = 0,
     val rooms: Int = 0,
 )
+
+@Serializable
+data class SectionChoice(val courseId: Int, val section: String)
+
+@Serializable
+data class SectionInput(val section: String)
+
+@Serializable
+data class PinInput(val pinned: Boolean)
+
+@Serializable
+data class Notice(
+    val id: Int,
+    val title: String = "",
+    val body: String = "",
+    val courseCode: String? = null,
+    val pinned: Boolean = false,
+    val postedAt: Long = 0,
+    val author: String = "",
+)
+
+@Serializable
+data class NoticeInput(val title: String, val body: String, val courseId: Int? = null, val pinned: Boolean = false)

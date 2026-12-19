@@ -1,18 +1,58 @@
 package com.bracu.studenthub.feature
 
 import android.content.Context
+import com.bracu.studenthub.StudentHubApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Remembers which section of a multi-section course the student attends (stored on the phone). */
+/**
+ * Remembers which section of a multi-section course the student attends. The choice is kept on the phone
+ * and also saved on the server, so it follows the account to a new phone (SectionSync).
+ */
 object SectionPrefs {
     private fun prefs(context: Context) = context.getSharedPreferences("section_prefs", Context.MODE_PRIVATE)
     fun get(context: Context, courseId: Int): String? = prefs(context).getString("section_$courseId", null)
-    fun set(context: Context, courseId: Int, section: String) {
+
+    fun setLocal(context: Context, courseId: Int, section: String) {
         prefs(context).edit().putString("section_$courseId", section).apply()
+    }
+
+    fun set(context: Context, courseId: Int, section: String) {
+        setLocal(context, courseId, section)
+        SectionSync.push(context, courseId, section)
+    }
+
+    fun allLocal(context: Context): Map<Int, String> =
+        prefs(context).all.mapNotNull { (k, v) ->
+            if (k.startsWith("section_") && v is String) k.removePrefix("section_").toIntOrNull()?.let { it to v } else null
+        }.toMap()
+}
+
+object SectionSync {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    fun push(context: Context, courseId: Int, section: String) {
+        val app = context.applicationContext as? StudentHubApp ?: return
+        scope.launch {
+            Net.fetch<FeatureOk>(app, "PUT", "/me/courses/$courseId/section", Net.encode(SectionInput(section)))
+        }
+    }
+
+    /** Server wins for courses it knows; choices made before the sync existed are uploaded once. */
+    suspend fun pull(context: Context) {
+        val app = context.applicationContext as? StudentHubApp ?: return
+        val r = Net.fetch<List<SectionChoice>>(app, "GET", "/me/sections")
+        if (r !is FOutcome.Ok) return
+        val remote = r.value.associate { it.courseId to it.section }
+        remote.forEach { (id, section) -> SectionPrefs.setLocal(context, id, section) }
+        SectionPrefs.allLocal(context).filter { it.key !in remote }.forEach { (id, section) -> push(context, id, section) }
     }
 }
 

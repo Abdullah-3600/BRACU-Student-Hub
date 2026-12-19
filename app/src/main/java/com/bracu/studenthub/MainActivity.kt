@@ -11,7 +11,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.bracu.studenthub.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
 import com.bracu.studenthub.feature.ReminderScheduler
+import com.bracu.studenthub.feature.SectionSync
 import com.bracu.studenthub.feature.ReminderStore
 
 class MainActivity : AppCompatActivity() {
@@ -37,6 +39,7 @@ class MainActivity : AppCompatActivity() {
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         ReminderScheduler.ensureScheduled(this)
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch { SectionSync.pull(this@MainActivity) }
     }
 
     fun forceLogout() {
